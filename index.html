@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BBL Shodo - Loic Truchot - IA pour les devs</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            aspect-ratio: 16 / 9;
+            background: url('images/background.jpg') center/cover no-repeat;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 150, 255, 0.3);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(10, 20, 40, 0.92) 0%,
+                rgba(10, 20, 40, 0.7) 50%,
+                rgba(10, 20, 40, 0.4) 100%
+            );
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1fr 280px;
+            height: 100%;
+            padding: 30px;
+            gap: 20px;
+        }
+
+        .left {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .logo {
+            height: 32px;
+            width: auto;
+        }
+
+        .bbl-label {
+            color: #b0c4de;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+        }
+
+        .author {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            background: #00e676;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #00e676;
+        }
+
+        .author-name {
+            color: #00e676;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 1.8rem;
+            font-weight: 700;
+            line-height: 1.2;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+            margin-bottom: 24px;
+        }
+
+        .intro {
+            color: #c0d0e0;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+
+        .tools {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .tool {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0, 100, 200, 0.2);
+            padding: 8px 12px;
+            border-radius: 6px;
+            border-left: 3px solid #0088ff;
+        }
+
+        .tool-icon {
+            font-size: 1.1rem;
+        }
+
+        .tool-label {
+            color: #60b0ff;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        .tool-examples {
+            color: #a0c0e0;
+            font-size: 0.8rem;
+        }
+
+        .questions {
+            color: #90a8c0;
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+
+        .teaser {
+            display: block;
+            color: #ff9040;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .right {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .photo-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .photo-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+        }
+
+        .photo-name {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #00e676;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid rgba(0, 136, 255, 0.5);
+            box-shadow: 0 0 30px rgba(0, 136, 255, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .card {
+                aspect-ratio: auto;
+                min-height: 100vh;
+            }
+
+            .content {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto 1fr;
+                padding: 20px;
+            }
+
+            .right {
+                order: -1;
+            }
+
+            .photo-container {
+                width: 120px;
+                height: 120px;
+            }
+
+            h1 {
+                font-size: 1.4rem;
+            }
+
+            .tool {
+                padding: 6px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="content">
+            <div class="left">
+                <div>
+
+                    <h1>Outils IA : État des lieux</h1>
+
+                    <p class="intro">
+                        L&apos;année 2025 a vu l'explosion des assistants de code dits « agentiques ».<br>
+                        Je les ai adoptés et je vous propose de découvrir mon setup de travail quotidien et d&apos;en débattre en live à l&apos;heure du midi.
+                    </p>
+
+                    <div class="tools">
+                        <div class="tool">
+                            <span class="tool-icon">💻</span>
+                            <span class="tool-label">IDE augmentés:</span>
+                            <span class="tool-examples">Cursor, pour l&apos;autocomplétion et les agents</span>
+                        </div>
+                        <div class="tool">
+                            <span class="tool-icon">🤖</span>
+                            <span class="tool-label">IA généralistes:</span>
+                            <span class="tool-examples">ChatGPT, Claude pour les questions de code et d&apos;architecture</span>
+                        </div>
+                        <div class="tool">
+                            <span class="tool-icon">⌨️</span>
+                            <span class="tool-label">IA terminal:</span>
+                            <span class="tool-examples">Claude Code, pour les tâches agentiques en TUI</span>
+                        </div>
+                        <div class="tool">
+                            <span class="tool-icon">🔍</span>
+                            <span class="tool-label">IA spécialisées:</span>
+                            <span class="tool-examples">Qodo, pour la relecture de PR automatique</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="questions">
+                    Est-ce que ça tient ses promesses ?<br>
+                    Combien ça coûte en euros et en CO₂ ?<br>
+                    <span class="teaser">Spoiler alert: un midi ne suffira pas à clore tous les débats !</span>
+                </div>
+            </div>
+
+            <div class="right">
+                <div class="header">
+                    <span class="bbl-label">Un BBL avec Shodo</span>
+                    <img src="images/logo-shodo.png" alt="Shodo" class="logo">
+                </div>
+
+                <div class="photo-section">
+                    <div class="photo-container">
+                        <img src="images/photo-loic.png" alt="Loic Truchot" class="photo">
+                    </div>
+                    <span class="photo-name"><span class="dot"></span> Loïc Truchot</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
